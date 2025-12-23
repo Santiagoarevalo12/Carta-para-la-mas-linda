@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta de Navidad</title>
+  <meta name="description" content="Una carta especial de Navidad" />
+  <style>
+    :root{
+      --bg1:#0b1a12;
+      --bg2:#08121a;
+      --card:#ffffff0f;
+      --card2:#ffffff12;
+      --text:#f4f5f7;
+      --muted:#cfd3da;
+      --accent:#ff4d6d;
+      --gold:#ffd166;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, #124d2b33, transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, #3b0b2a33, transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .wrap{
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+      position:relative;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin: 10px 0 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff14, #ffffff08);
+      border: 1px solid #ffffff18;
+      backdrop-filter: blur(10px);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+      box-shadow: 0 0 18px #ff4d6d88;
+    }
+    .brand small{color:var(--muted)}
+    .pill{
+      padding:10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff10, #ffffff06);
+      border: 1px solid #ffffff18;
+      color: var(--muted);
+      font-size: 13px;
+      backdrop-filter: blur(10px);
+    }
+    .hero{
+      padding: 26px 18px 22px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--card), transparent);
+      border: 1px solid #ffffff18;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(500px 220px at 12% 20%, #ff4d6d22, transparent 60%),
+        radial-gradient(380px 180px at 88% 0%, #ffd16622, transparent 60%);
+      pointer-events:none;
+    }
+    h1{
+      position:relative;
+      margin:0;
+      font-size: clamp(26px, 4vw, 40px);
+      letter-spacing: -0.02em;
+      line-height:1.15;
+    }
+    .sub{
+      position:relative;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.6;
+      max-width: 60ch;
+    }
+    .actions{
+      position:relative;
+      margin-top: 16px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    button{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform .12s ease, filter .12s ease, background .2s ease;
+    }
+    .btn-primary{
+      background: linear-gradient(180deg, #ff4d6d, #d62c4c);
+      color:#fff;
+      box-shadow: 0 12px 30px #ff4d6d33;
+    }
+    .btn-primary:hover{transform: translateY(-1px); filter: brightness(1.03);}
+    .btn-ghost{
+      background: #ffffff12;
+      color: var(--text);
+      border: 1px solid #ffffff18;
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost:hover{transform: translateY(-1px); filter: brightness(1.06);}
+    .card{
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--card2), #ffffff08);
+      border: 1px solid #ffffff18;
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .letter{
+      font-size: 16px;
+      line-height: 1.85;
+      color: #f4f5f7;
+      white-space: pre-wrap;
+    }
+    .letter strong{color:#fff}
+    .sig{
+      margin-top: 14px;
+      color: var(--muted);
+    }
+    .hidden{display:none}
+    .hint{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    /* Snow */
+    .snow{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .flake{
+      position:absolute;
+      top:-10vh;
+      width:6px;height:6px;
+      background: #ffffffcc;
+      border-radius: 50%;
+      filter: blur(.2px);
+      opacity:.9;
+      animation: fall linear infinite;
+    }
+    @keyframes fall{
+      to { transform: translateY(120vh) translateX(var(--drift)); }
+    }
+    .wrap, header, .hero, .card{z-index:1; position:relative}
+    footer{
+      margin-top: 18px;
+      color: #b9c0cc;
+      font-size: 12px;
+      text-align:center;
+      opacity:.85;
+    }
+    a{color:var(--gold); text-decoration:none}
+  </style>
+</head>
+
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand" aria-label="marca">
+        <span class="dot"></span>
+        <div>
+          <div style="font-weight:700; line-height:1;">Carta de Navidad</div>
+          <small>hecha con cariño 🎄</small>
+        </div>
+      </div>
+      <div class="pill" id="datePill">—</div>
+    </header>
+
+    <section class="hero">
+      <h1>Para <span id="toName">Nata</span> ❤️</h1>
+      <p class="sub">
+        Hay cosas que cuestan decir en voz alta… así que te las escribo aquí, en esta noche de Navidad.
+      </p>
+
+      <div class="actions">
+        <button class="btn-primary" id="openBtn">Abrir la carta</button>
+        <button class="btn-ghost" id="copyBtn">Copiar link</button>
+        <button class="btn-ghost" id="musicBtn" aria-pressed="false">Música: OFF</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="card">
+      <div class="letter" id="letter">
+Nata:
+
+Feliz Navidad.
+
+Hoy quiero regalarte algo más que cosas.
+Quiero regalarte una experiencia, intención, significado y un pedacito de lo que siento por ti.
+
+Cada regalo que ves aquí no está elegido al azar.
+Cada uno dice algo que a veces no sé decir en voz alta.
+
+El primero, y el más especial, es el collar de Tous, inspirado en la suerte.
+Lo elegí porque conocerte fue una suerte que ni yo me lo creo, pero que tú te fijaras en mí eso ya fue un milagro.
+El dije es una herradura, de esas que usan las yeguas, y no es casualidad.
+Porque tú eres mi yegua: fuerte, hermosa, indomable, con carácter, con una elegancia que no se aprende…
+y con unas nalgas que Dios mío jaja.
+
+Luego vienen los aretes de Kevis.
+No los pensé solo como un accesorio, sino como un detalle para recordarte algo simple:
+que hay cosas pequeñas que iluminan todo.
+Así eres tú, aunque seas muy grande, y a veces basta verte sonreír para que el día cambie por completo.
+
+El case para tus AirPods 4 tiene un significado muy claro para mí.
+Así como me intereso por ti, por cuidarte y protegerte,
+también me nace cuidar todo lo que es tuyo.
+Porque cuando alguien importa de verdad, uno no protege solo lo grande,
+protege hasta los detalles más pequeños.
+
+El labial quizá no sea gran cosa para mí o para ti.
+La verdad, no me gustan mucho y lo sabes.
+Pero a ti te gustan, y eso lo cambia todo.
+Porque verte feliz siempre va a ser más importante que mis gustos.
+Y si de vez en cuando toca sacrificar lo que no me encanta,
+lo hago feliz solo por verte sonreír.
+
+El perfume dulce está ahí porque así te siento:
+dulce, envolvente, imposible de ignorar.
+De esos aromas que se quedan incluso cuando ya no estás cerca.
+Como tú.
+
+Los chocolates no necesitan demasiada explicación.
+Sé que te gustan, y a mí me gusta verte disfrutar las cosas simples.
+Porque contigo hasta lo sencillo se vuelve especial.
+
+Y el perfume que usas todos los días o creo que todos los días ,
+ese que ya es parte de ti.
+Lo incluyo porque hay olores que se vuelven memoria,
+y ese, para mí, ya huele a hogar.
+
+Todo esto está envuelto uno por uno, capa por capa.
+Y no es casualidad.
+Porque así quiero que sea lo nuestro:
+quitando capas, sin afán,
+conociéndonos de verdad,
+yendo más profundo, más adentro,
+hasta llegar a lo más bonito y verdadero que podamos construir juntos.
+
+Dos cajas.
+Muchas capas.
+Mucha cinta.
+Un solo sentimiento.
+
+Gracias por existir.
+Gracias por dejarme acercarme.
+Y gracias por ser tú.
+
+Con cariño,
+tu dios griego del Olimpo y tu novio, claro, si quieres 
+
+      </div>
+      <div class="sig">— <span id="fromName"></span></div>
+    </section>
+
+    <footer>
+    </footer>
+  </div>
+
+  <!-- Música suave (opcional) -->
+  <audio id="bgm" loop>
+  <source src="navidad.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // 1) Personaliza por URL: ?to=Laura&from=Wilson&msg=...
+    const params = new URLSearchParams(location.search);
+    const to = params.get("to");
+    const from = params.get("from");
+    const msg = params.get("msg");
+
+    if (to) document.getElementById("toName").textContent = to;
+    if (from) document.getElementById("fromName").textContent = from;
+    if (msg) document.getElementById("letter").textContent = decodeURIComponent(msg);
+
+    // Fecha bonita
+    const now = new Date();
+    const dateTxt = now.toLocaleDateString("es-CO", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+    document.getElementById("datePill").textContent = dateTxt;
+
+    // Botón abrir
+    const card = document.getElementById("card");
+    document.getElementById("openBtn").addEventListener("click", () => {
+      card.classList.remove("hidden");
+      card.scrollIntoView({ behavior: "smooth", block:"start" });
+    });
+
+    // Copiar link actual
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(location.href);
+        alert("Link copiado ✅");
+      }catch(e){
+        prompt("Copia el link:", location.href);
+      }
+    });
+
+    // Música (opcional)
+    const audio = document.getElementById("bgm");
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.addEventListener("click", async () => {
+  try {
+    if (audio.paused) {
+      await audio.play();
+      musicBtn.textContent = "Música: ON";
+      musicBtn.setAttribute("aria-pressed", "true");
+    } else {
+      audio.pause();
+      musicBtn.textContent = "Música: OFF";
+      musicBtn.setAttribute("aria-pressed", "false");
+    }
+  } catch (e) {
+    alert("Toca el botón nuevamente para activar la música 🎶");
+  }
+});
+
+    // Nieve
+    const snow = document.getElementById("snow");
+    const flakeCount = 50;
+    for (let i=0; i<flakeCount; i++){
+      const f = document.createElement("div");
+      f.className = "flake";
+      const left = Math.random()*100;
+      const size = 3 + Math.random()*4;
+      const dur = 6 + Math.random()*10;
+      const delay = Math.random()*-10;
+      const drift = (Math.random()*80 - 40) + "px";
+      f.style.left = left + "vw";
+      f.style.width = size + "px";
+      f.style.height = size + "px";
+      f.style.animationDuration = dur + "s";
+      f.style.animationDelay = delay + "s";
+      f.style.setProperty("--drift", drift);
+      f.style.opacity = (0.5 + Math.random()*0.5).toFixed(2);
+      snow.appendChild(f);
+    }
+  </script>
+</body>
+</html>
